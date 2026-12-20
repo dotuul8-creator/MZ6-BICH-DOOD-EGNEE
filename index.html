@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Доод эгнээний үсэг</title>
+<meta name="description" content="6-р ангийн мэдээллийн технологийн интерактив хичээл: Монгол гарын доод эгнээний үсгүүд (я ч ё с м и т ь в ю). 3D гар, VR горим, 3 шаттай дасгал, ангийн уралдааны самбар.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#15111a);--ink:light-dark(#1d1530,#f6efe9);--mut:light-dark(#5d566e,#b9adc4);
+--card:light-dark(#ffffff,#211a29);--soft:light-dark(#f6f2fb,#2a2233);--line:light-dark(#e6e0ef,#3a3045);
+--band:light-dark(#ff5b2e,#b8401c);--band2:light-dark(#ffe9df,#2b1a17);--acc:#ffd23f;--tl:light-dark(#0b8f8f,#3fd0c8);
+--ok:light-dark(#0f9f6e,#34d399);--bad:light-dark(#e23c55,#fb7185);
+--LP:#ef4f6b;--LR:#f59e0b;--LM:#10b981;--LI:#3b82f6;--RI:#8b5cf6;--RM:#10b981;--RR:#f59e0b;--RP:#ef4f6b;--LT:#94a3b8;--RT:#94a3b8;
+--fh:Unbounded,Rubik,system-ui,sans-serif;--r:22px;--sh:0 14px 40px -22px rgba(40,10,60,.45)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--fh);line-height:1.08;margin:0 0 .45em;font-weight:700}
+h1{font-size:clamp(30px,5vw,50px);font-weight:800}h2{font-size:clamp(22px,3vw,32px)}h3{font-size:18px}
+p{margin:.3em 0 .8em}
+button,input,select{font:inherit;color:inherit}
+input,select{font-size:16px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.mut{color:var(--mut)}.sm{font-size:14px}
+.wrap{max-width:1240px;margin:auto;padding:0 18px}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.grid{display:grid;gap:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 20px;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:600;cursor:pointer;text-decoration:none;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.y{background:var(--acc);border-color:var(--acc);color:#1d1530}
+.btn.sm{min-height:38px;padding:6px 14px;font-size:14px}
+.btn.red{background:var(--bad);border-color:var(--bad);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--sh)}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 12px;border-radius:999px;background:var(--soft);font-size:14px;font-weight:500}
+label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px}
+.in{width:100%;min-height:48px;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg)}
+.in:focus{border-color:var(--band);outline:none}
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;min-height:64px;flex-wrap:wrap}
+.logo{font-family:var(--fh);font-weight:800;font-size:18px;display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink)}
+.logo b{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--band);color:#fff;font-size:17px;box-shadow:0 4px 0 #a8321a}
+nav.nv{display:flex;gap:4px;flex-wrap:wrap;margin-inline-start:auto}
+nav.nv a{padding:8px 14px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px}
+nav.nv a.on{background:var(--ink);color:var(--bg)}
+.who{display:flex;align-items:center;gap:8px;font-size:14px}
+.av{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;color:#fff;font-weight:700;font-size:14px;flex:none}
+.view{display:none}.view.on{display:block}
+/* hero */
+.hero{background:var(--band);color:#fff;padding:36px 0 46px;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center}
+.hero p{font-size:18px;max-width:34em;opacity:.95}
+.hero .card{color:var(--ink)}
+.hero-kb{margin-top:18px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;padding:30px 0}
+.step{border-radius:var(--r);padding:20px;background:var(--soft)}
+.step .n{font-family:var(--fh);font-size:34px;font-weight:800;color:var(--band)}
+/* keyboard */
+.kb{display:flex;flex-direction:column;gap:5px;padding:10px;border-radius:18px;background:#2a2236;box-shadow:0 10px 0 #17111f,0 20px 40px -10px rgba(0,0,0,.5);user-select:none}
+.kr{display:flex;gap:5px}
+.k{flex:var(--w,1) 1 0;aspect-ratio:var(--ar,1);min-height:26px;display:grid;place-items:center;border-radius:8px;background:#f2eff7;color:#1d1530;font-weight:700;font-size:clamp(11px,1.6vw,18px);box-shadow:0 4px 0 #b9b2c6;position:relative;transition:transform .15s,box-shadow .15s,background .15s;border:0;padding:0;cursor:default}
+.k.fn{background:#5b506b;color:#d9d2e3;box-shadow:0 4px 0 #3b3247;font-size:clamp(8px,1vw,11px);font-weight:500}
+.k[data-f]::after{content:"";position:absolute;left:18%;right:18%;bottom:3px;height:3px;border-radius:3px;background:var(--fc)}
+.dim .k:not(.br){opacity:.35}
+.dim .k.on{opacity:1}
+.k.br{background:#fff;box-shadow:0 4px 0 var(--fc),0 0 0 2px var(--fc) inset}
+.k.bump::before{content:"";position:absolute;bottom:8px;width:10px;height:2px;background:#1d1530;border-radius:2px}
+.k.on{transform:translateY(-4px);background:var(--fc);color:#fff;box-shadow:0 8px 0 color-mix(in srgb,var(--fc) 60%,#000),0 0 22px var(--fc)}
+.k.hit{background:var(--ok);color:#fff}
+.k.miss{animation:shake .35s;background:var(--bad);color:#fff}
+.k.q{color:transparent}.k.q::before{content:"?";color:#1d1530;position:absolute}
+.k.slot{background:transparent;box-shadow:inset 0 0 0 2px #fff;color:#fff;cursor:pointer}
+.k.slot.ok{background:var(--fc);box-shadow:0 4px 0 color-mix(in srgb,var(--fc) 60%,#000)}
+.k.tap{cursor:pointer}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+/* 3D */
+.scene{perspective:900px;perspective-origin:50% 20%;padding:40px 10px 20px;touch-action:none;cursor:grab;position:relative}
+.scene:active{cursor:grabbing}
+.s3{position:relative;transform-style:preserve-3d;transform:rotateX(var(--rx,40deg)) rotateZ(var(--rz,0deg));transition:transform .08s}
+.s3 .kb{transform-style:preserve-3d}
+.s3 .k{transform-style:preserve-3d}
+.s3 .k.on{transform:translateZ(26px)}
+.s3 .hands{transform:translateZ(60px);position:absolute;inset:auto 10% -38% 10%;pointer-events:none;opacity:.55}
+.s3 .hands .hl{display:none}
+.scene{padding-bottom:110px!important}
+.vrwrap{display:grid;grid-template-columns:1fr;gap:0;background:#0f0b14;border-radius:var(--r);overflow:hidden}
+.vrwrap.vr{grid-template-columns:1fr 1fr}
+.vrwrap .eye{min-width:0;overflow:hidden}
+.vrwrap .eye+.eye{display:none;border-left:2px solid #000}
+.vrwrap.vr .eye+.eye{display:block}
+.vrwrap.vr .scene{padding:30px 4px 10px}
+.vrwrap.vr .k{font-size:9px;min-height:14px;border-radius:4px}
+.vrwrap.vr .kb{gap:2px;padding:5px}.vrwrap.vr .kr{gap:2px}
+.vrwrap:fullscreen{display:grid;align-content:center}
+/* hands */
+.hands svg{width:100%;height:auto;display:block}
+.fg{cursor:pointer;transition:filter .15s,transform .15s;transform-box:fill-box;transform-origin:50% 100%}
+.fg:hover{filter:brightness(1.15)}
+.fg.lit{filter:drop-shadow(0 0 10px var(--c)) brightness(1.1)}
+.fg.good{fill:var(--ok)!important}.fg.badf{fill:var(--bad)!important}
+.palm{fill:light-dark(#f3d9c8,#c9a48e)}
+.hl{display:flex;justify-content:space-around;font-size:13px;color:var(--mut);margin-top:2px}
+/* slides */
+.deckbar{display:flex;align-items:center;gap:12px;padding:16px 0;flex-wrap:wrap}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dots button{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);background:var(--card);font-size:12px;font-weight:700;cursor:pointer}
+.dots button.on{background:var(--band);border-color:var(--band);color:#fff}
+.dots button.seen{border-color:var(--band)}
+.deck{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:18px;scrollbar-width:none;padding-bottom:10px}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;border-radius:28px;background:var(--soft);padding:clamp(18px,3vw,36px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:26px;align-items:center;min-height:460px}
+.slide.one{grid-template-columns:1fr}
+@media(max-width:860px){.slide{grid-template-columns:1fr}}
+.slide .tag{display:inline-block;font-weight:700;color:var(--band);margin-bottom:8px;font-size:14px}
+.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.tile{aspect-ratio:1;border-radius:18px;display:grid;place-items:center;font-family:var(--fh);font-size:clamp(26px,4vw,44px);font-weight:800;color:#fff;background:var(--fc);box-shadow:0 6px 0 color-mix(in srgb,var(--fc) 60%,#000);border:0;cursor:pointer;transition:transform .15s}
+.tile:hover,.tile.on{transform:translateY(-4px) rotate(-3deg)}
+.fl{display:grid;gap:8px}
+.flr{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 14px;background:var(--card);border-radius:14px}
+.flr i{width:12px;height:32px;border-radius:6px;background:var(--fc)}
+.flr b{font-family:var(--fh);font-size:20px;letter-spacing:.1em}
+.rules{counter-reset:r;list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.rules li{counter-increment:r;display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;background:var(--card);padding:12px;border-radius:16px}
+.rules li::before{content:counter(r);display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--acc);color:#1d1530;font-family:var(--fh);font-weight:800}
+.qz{display:grid;gap:14px}
+.qz .opts{display:flex;gap:8px;flex-wrap:wrap}
+.opt{min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--line);background:var(--card);cursor:pointer;font-weight:600}
+.opt.good{background:var(--ok);border-color:var(--ok);color:#fff}.opt.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+/* practice */
+.map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:20px 0}
+.node{border-radius:var(--r);padding:18px;background:var(--soft);border:3px solid transparent;cursor:pointer;text-align:start;display:grid;gap:6px;position:relative}
+.node.cur{border-color:var(--band)}
+.node.done{background:color-mix(in srgb,var(--ok) 16%,var(--soft))}
+.node.lock{opacity:.5;cursor:not-allowed}
+.node .big{font-family:var(--fh);font-size:28px;font-weight:800}
+.stars{color:var(--acc);letter-spacing:2px;font-size:20px;-webkit-text-stroke:1px #b88a00}
+.stars s{color:var(--line);text-decoration:none;-webkit-text-stroke:0}
+@media(max-width:700px){.map{grid-template-columns:1fr}}
+.stage{border-radius:28px;background:var(--soft);padding:clamp(16px,3vw,32px)}
+.shead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.bar{height:12px;border-radius:999px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--band);border-radius:999px;transition:width .3s}
+.bigk{display:grid;place-items:center;margin:8px auto 14px;width:120px;height:120px;border-radius:24px;background:#fff;color:#1d1530;font-family:var(--fh);font-size:64px;font-weight:800;box-shadow:0 10px 0 #b9b2c6,0 0 0 4px var(--band) inset}
+.pool{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:16px 0}
+.pool .tile{width:58px;font-size:26px}
+.pool .tile.sel{outline:4px solid var(--acc);transform:translateY(-6px)}
+.word{display:flex;justify-content:center;gap:6px;margin:10px 0 18px;flex-wrap:wrap}
+.word span{display:grid;place-items:center;width:52px;height:62px;border-radius:12px;background:var(--card);border:2px solid var(--line);font-family:var(--fh);font-size:28px;font-weight:700}
+.word span.done{background:var(--ok);border-color:var(--ok);color:#fff}
+.word span.cur{border-color:var(--band);box-shadow:0 0 0 4px color-mix(in srgb,var(--band) 30%,transparent)}
+.stats{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.stat{background:var(--card);border-radius:14px;padding:8px 16px;text-align:center}
+.stat b{display:block;font-family:var(--fh);font-size:22px}
+/* progress */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.kpi{border-radius:var(--r);padding:18px;background:var(--soft)}
+.kpi b{display:block;font-family:var(--fh);font-size:clamp(28px,4vw,42px);font-weight:800;line-height:1.1}
+.kpi.o{background:var(--band);color:#fff}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.bdg{border-radius:18px;padding:14px;text-align:center;background:var(--soft);font-size:14px;font-weight:600}
+.bdg i{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 8px;border-radius:50%;background:var(--line);font-family:var(--fh);font-style:normal;font-size:20px;font-weight:800;color:var(--mut)}
+.bdg.got i{background:var(--acc);color:#1d1530;box-shadow:0 0 0 5px color-mix(in srgb,var(--acc) 35%,transparent)}
+.bdg:not(.got){opacity:.6}
+/* race */
+.race{display:grid;gap:8px}
+.lane{display:grid;grid-template-columns:28px minmax(90px,170px) minmax(0,1fr) 64px;gap:10px;align-items:center}
+.lane .pos{font-family:var(--fh);font-weight:800;text-align:center}
+.lane .nm{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.track{position:relative;height:40px;border-radius:999px;background:repeating-linear-gradient(90deg,var(--soft) 0 24px,color-mix(in srgb,var(--soft) 70%,var(--line)) 24px 48px)}
+.track .cp{position:absolute;top:4px;bottom:4px;width:2px;background:var(--band);opacity:.5}
+.track .cp::after{content:attr(data-n);position:absolute;top:-2px;left:4px;font-size:10px;font-weight:700;color:var(--band)}
+.track .rider{position:absolute;top:2px;left:calc(var(--p) * (100% - 36px));transition:left .8s cubic-bezier(.3,1.4,.5,1)}
+.track .rider .av{width:36px;height:36px;border:3px solid var(--bg)}
+.track .rider.live::after{content:"";position:absolute;right:-4px;top:-2px;width:10px;height:10px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px var(--bg);animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.lane .pt{font-family:var(--fh);font-weight:700;text-align:end}
+.lane.me{background:color-mix(in srgb,var(--acc) 22%,transparent);border-radius:14px;padding:4px}
+.lane .medal{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#1d1530;font-size:13px}
+.lane .medal.m2{background:#cbd5e1}.lane .medal.m3{background:#e4a672}
+@media(max-width:560px){.lane{grid-template-columns:24px 90px minmax(0,1fr) 46px;gap:6px}.lane .pt{font-size:13px}}
+/* teacher */
+.tbar{display:flex;gap:10px;flex-wrap:wrap;align-items:end;padding:18px 0}
+.tbar>div{min-width:150px}
+.tsec{margin:26px 0}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+th{font-size:13px;color:var(--mut);font-weight:600;white-space:nowrap}
+td.n{font-variant-numeric:tabular-nums;text-align:end}
+.sc{display:inline-flex;flex-direction:column;align-items:center;min-width:64px;padding:4px 8px;border-radius:10px;background:var(--soft);font-size:13px;line-height:1.2}
+.sc b{font-size:15px}
+.sc.pass{background:color-mix(in srgb,var(--ok) 22%,var(--soft))}
+.sc.go{background:color-mix(in srgb,var(--acc) 40%,var(--soft))}
+.pin{font-family:ui-monospace,monospace;font-size:16px;letter-spacing:.15em;padding:2px 8px;border-radius:8px;background:var(--acc);color:#1d1530}
+.flow{display:grid;gap:10px}
+.flowr{display:grid;grid-template-columns:150px minmax(0,1fr) 60px;gap:12px;align-items:center}
+.flowr .bar{height:26px;border-radius:8px}
+.flowr .bar i{border-radius:8px;display:flex;align-items:center;padding-inline:8px;color:#fff;font-size:12px;font-weight:700}
+.board{position:fixed;inset:0;z-index:50;background:var(--band);color:#fff;padding:3vw;overflow:auto;display:none}
+.board.on{display:block}
+.board .track{background:rgba(255,255,255,.18);height:56px}
+.board .track .rider .av{width:52px;height:52px;font-size:18px}
+.board .track .rider{left:calc(var(--p) * (100% - 52px))}
+.board .lane{grid-template-columns:44px minmax(120px,240px) minmax(0,1fr) 90px;font-size:clamp(16px,2vw,24px)}
+.board .lane .medal{width:40px;height:40px;font-size:18px}
+.board .track .cp{background:#fff}.board .track .cp::after{color:#fff}
+.board .lane.me{background:none}
+/* modal, toast */
+.ov{position:fixed;inset:0;z-index:60;background:rgba(20,10,30,.55);display:none;place-items:center;padding:16px}
+.ov.on{display:grid}
+.ov .card{max-width:460px;width:100%;text-align:center;animation:pop .35s cubic-bezier(.3,1.5,.5,1)}
+@keyframes pop{from{transform:scale(.8);opacity:0}}
+.ov .stars{font-size:44px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:70;background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:14px;font-weight:600;display:none;max-width:90vw}
+.toast.on{display:block}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:65}
+.note{padding:12px 16px;border-radius:14px;background:var(--band2);font-size:14px}
+.err{color:var(--bad);font-weight:600;min-height:1.4em}
+footer{padding:30px 0 40px;color:var(--mut);font-size:14px;border-top:1px solid var(--line);margin-top:40px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-size:12px}.stack td:empty{display:none}}
+</style>
+<script src="config.js"></script>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#home"><b>я</b>Доод эгнээ</a>
+  <nav class="nv" id="nav">
+    <a href="#home" data-v="home">Нүүр</a>
+    <a href="#lesson" data-v="lesson">Хичээл</a>
+    <a href="#practice" data-v="practice">Дасгал</a>
+    <a href="#progress" data-v="progress">Миний ахиц</a>
+    <a href="#teacher" data-v="teacher">Багш</a>
+  </nav>
+  <div class="who" id="who"></div>
+</div></header>
+
+<main>
+<!-- HOME -->
+<section class="view" id="v-home">
+  <div class="hero"><div class="wrap">
+    <div>
+      <span class="pill" style="background:rgba(255,255,255,.2);color:#fff">6-р анги · Мэдээллийн технологи</span>
+      <h1 style="margin-top:14px">Гарын доод эгнээний үсгүүд</h1>
+      <p>я ч ё с м и т ь в ю гэсэн 10 үсгийг аль хуруугаар дардгийг 3D гар, VR харагдацаар судлаад, 3 шаттай уралдаанд оролцоорой. Шат бүрийг давахад од, тэмдэг авна.</p>
+      <div class="hero-kb" id="heroKb"></div>
+    </div>
+    <form class="card" id="loginForm" autocomplete="off">
+      <h2 style="font-size:24px">Нэвтрэх</h2>
+      <p class="mut sm" style="margin:0">Анх удаа бол бүртгэл автоматаар үүснэ. Нууц тоогоо санаж аваарай.</p>
+      <label for="fSchool">Сургууль</label>
+      <input class="in" id="fSchool" list="dlSchool" required maxlength="60" placeholder="Жишээ нь: 1-р сургууль">
+      <datalist id="dlSchool"></datalist>
+      <label for="fClass">Анги бүлэг</label>
+      <input class="in" id="fClass" list="dlClass" required maxlength="12" placeholder="Жишээ нь: 6а">
+      <datalist id="dlClass"></datalist>
+      <label for="fName">Овог, нэр</label>
+      <input class="in" id="fName" required maxlength="40" placeholder="Жишээ нь: Б. Тэмүүлэн">
+      <label for="fPin">Нууц тоо (4 оронтой)</label>
+      <input class="in" id="fPin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required placeholder="••••">
+      <p class="err" id="loginErr"></p>
+      <button class="btn" style="width:100%" id="loginBtn">Хичээлдээ орох</button>
+    </form>
+  </div></div>
+  <div class="wrap">
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Хичээл үзэх</h3><p class="mut">8 слайд: 3D гар эргүүлж, VR горимоор хуруу бүрийн байрлалыг харна.</p></div>
+      <div class="step"><div class="n">2</div><h3>3 шатны дасгал</h3><p class="mut">Хуруугаа ол, эгнээгээ сэргээ, хурдан шивэх. Шат бүр 100 оноо.</p></div>
+      <div class="step"><div class="n">3</div><h3>Уралдаан ба шагнал</h3><p class="mut">Ангийн уралдааны самбарт байраа хар, од ба тэмдгээ цуглуул.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- LESSON -->
+<section class="view" id="v-lesson"><div class="wrap">
+  <div class="deckbar">
+    <h2 style="margin:0;margin-inline-end:auto">Хичээл</h2>
+    <div class="dots" id="dots"></div>
+    <button class="btn ghost sm" id="prevS" aria-label="Өмнөх слайд">Өмнөх</button>
+    <button class="btn sm" id="nextS">Дараах</button>
+  </div>
+  <div class="deck" id="deck" tabindex="0"></div>
+</div></section>
+
+<!-- PRACTICE -->
+<section class="view" id="v-practice"><div class="wrap">
+  <div class="row" style="padding-top:22px"><h2 style="margin:0">Дасгал ажил: 3 шат</h2><span class="pill" id="ptsPill"></span></div>
+  <div class="map" id="map"></div>
+  <div class="stage" id="stage"></div>
+</div></section>
+
+<!-- PROGRESS -->
+<section class="view" id="v-progress"><div class="wrap" style="padding-top:22px">
+  <h2 id="pgTitle">Миний ахиц</h2>
+  <div class="kpis" id="myKpis"></div>
+  <div class="tsec"><h3>Шат бүрийн дүн</h3><div class="flow" id="myFlow"></div></div>
+  <div class="tsec"><h3>Тэмдэгүүд</h3><div class="badges" id="myBadges"></div></div>
+  <div class="tsec"><h3 id="myRaceT">Ангийн уралдаан</h3><div class="race" id="myRace"></div></div>
+</div></section>
+
+<!-- TEACHER -->
+<section class="view" id="v-teacher"><div class="wrap">
+  <div id="tGate" style="max-width:420px;margin:40px auto">
+    <form class="card" id="tForm">
+      <h2 style="font-size:24px">Багшийн хэсэг</h2>
+      <p class="mut sm">Ангийн ахиц, нууц тоо, уралдааны самбарыг харахын тулд багшийн нууц үгээ оруулна уу.</p>
+      <label for="tPass">Нууц үг</label>
+      <input class="in" id="tPass" type="password" required autocomplete="off">
+      <p class="err" id="tErr"></p>
+      <button class="btn" style="width:100%">Нэвтрэх</button>
+    </form>
+  </div>
+  <div id="tDash" hidden>
+    <div class="row" style="padding-top:22px"><h2 style="margin:0;margin-inline-end:auto" id="tTitle">Ангийн самбар</h2>
+      <button class="btn y" id="boardBtn">Самбарт харуулах</button>
+      <button class="btn ghost sm" id="tOut">Гарах</button></div>
+    <div class="tbar">
+      <div><label for="tSchool">Сургууль</label><select class="in" id="tSchool"></select></div>
+      <div><label for="tClass">Анги бүлэг</label><select class="in" id="tClass"></select></div>
+      <div style="flex:1;min-width:180px"><label for="tFind">Хайх</label><input class="in" id="tFind" placeholder="Сурагчийн нэр"></div>
+    </div>
+    <div class="kpis" id="tKpis"></div>
+    <div class="tsec"><h3>Уралдааны зам: хичээл → 1 → 2 → 3-р шат</h3><p class="mut sm" style="margin-top:-6px">Ногоон цэг: сүүлийн 2 минутад идэвхтэй байгаа сурагч.</p><div class="race" id="tRace"></div></div>
+    <div class="tsec"><h3>Шат хоорондын шилжилт</h3><div class="flow" id="tFlow"></div></div>
+    <div class="tsec">
+      <div class="row" style="justify-content:space-between"><h3 style="margin:0">Сурагчид</h3><button class="btn red sm" id="delSel" disabled>Сонгосныг хасах</button></div>
+      <p class="mut sm" id="pinNote"></p>
+      <div class="scroll"><table class="stack"><thead><tr><th><input type="checkbox" id="selAll" aria-label="Бүгдийг сонгох"></th><th>Сурагч</th><th>Нууц тоо</th><th>Хичээл</th><th>1-р шат</th><th>2-р шат</th><th>3-р шат</th><th>Нийт</th><th>Сүүлд</th><th></th></tr></thead><tbody id="tBody"></tbody></table></div>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<div class="board" id="board">
+  <div class="row" style="justify-content:space-between;margin-bottom:2vw"><h1 id="bTitle" style="margin:0">Уралдаан</h1><button class="btn y" id="boardClose">Хаах</button></div>
+  <div class="race" id="bRace"></div>
+</div>
+<div class="ov" id="ov"><div class="card" id="ovc"></div></div>
+<div class="toast" id="toast" role="status"></div>
+<canvas id="fx"></canvas>
+<footer><div class="wrap">Доод эгнээний үсэг · 6-р ангийн мэдээллийн технологийн интерактив хичээл</div></footer>
+
+<script>
+{
+/* ============ data ============ */
+const FN={LP:'Зүүн чигчий',LR:'Зүүн ядам',LM:'Зүүн дунд',LI:'Зүүн долоовор',LT:'Зүүн эрхий',RT:'Баруун эрхий',RI:'Баруун долоовор',RM:'Баруун дунд',RR:'Баруун ядам',RP:'Баруун чигчий'};
+const ROWS=[
+ [['=','LP'],['№','LP'],['-','LR'],['"','LM'],['₮','LI'],[':','LI'],['.','RI'],['_','RI'],[',','RM'],['%','RR'],['?','RP'],['е','RP'],['щ','RP'],['⌫','',2,'fn']],
+ [['Tab','',1.5,'fn'],['ф','LP'],['ц','LR'],['у','LM'],['ж','LI'],['э','LI'],['н','RI'],['г','RI'],['ш','RM'],['ү','RR'],['з','RP'],['к','RP'],['ъ','RP'],['\\','',1.5,'fn']],
+ [['Caps','',1.75,'fn'],['й','LP'],['ы','LR'],['б','LM'],['ө','LI',1,'bump'],['а','LI'],['х','RI'],['р','RI',1,'bump'],['о','RM'],['л','RR'],['д','RP'],['п','RP'],['Enter','',2.25,'fn']],
+ [['Shift','',2.25,'fn'],['я','LP'],['ч','LR'],['ё','LM'],['с','LI'],['м','LI'],['и','RI'],['т','RI'],['ь','RM'],['в','RR'],['ю','RP'],['Shift','',2.75,'fn']],
+ [['','',4,'fn'],['Зай','LT',7],['','',4,'fn']]
+];
+const FING={};ROWS.forEach(r=>r.forEach(k=>{if(k[1]&&k[0]!=='Зай')FING[k[0]]=k[1]}));
+const BOTTOM=['я','ч','ё','с','м','и','т','ь','в','ю'];
+const HOME={LP:'й',LR:'ы',LM:'б',LI:'ө',RI:'р',RM:'о',RR:'л',RP:'д'};
+const CODE={KeyQ:'ф',KeyW:'ц',KeyE:'у',KeyR:'ж',KeyT:'э',KeyY:'н',KeyU:'г',KeyI:'ш',KeyO:'ү',KeyP:'з',BracketLeft:'к',BracketRight:'ъ',KeyA:'й',KeyS:'ы',KeyD:'б',KeyF:'ө',KeyG:'а',KeyH:'х',KeyJ:'р',KeyK:'о',KeyL:'л',Semicolon:'д',Quote:'п',KeyZ:'я',KeyX:'ч',KeyC:'ё',KeyV:'с',KeyB:'м',KeyN:'и',KeyM:'т',Comma:'ь',Period:'в',Slash:'ю',Minus:'е',Equal:'щ'};
+const WORDS=['ямаа','чих','сам','мич','ёс','соёл','юм','төмс','сар','чимээ','ном','ус','вагон','тоо','сая','мод','ачит','тэмээ','цэцэг','ялагч','сүү','мөс','хичээл','чи'];
+const PASS=50, TPH='x7z7r91cq11w3';
+const BADGES=[
+ {id:'lesson',ic:'Х',t:'Хичээл үзсэн'},
+ {id:'s1',ic:'1',t:'1-р шат давсан'},
+ {id:'s2',ic:'2',t:'2-р шат давсан'},
+ {id:'s3',ic:'3',t:'3-р шат давсан'},
+ {id:'perfect',ic:'100',t:'Төгс 100 оноо'},
+ {id:'fast',ic:'⚡',t:'Хурдан хуруу (40+ тэмдэгт/мин)'},
+ {id:'champ',ic:'★',t:'Аварга: 3 шат бүгд 3 од'}
+];
+const AVC=['#ff5b2e','#0b8f8f','#8b5cf6','#3b82f6','#e23c55','#d97706','#0f9f6e','#db2777','#4f46e5','#65a30d'];
+
+/* ============ helpers ============ */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s||'').trim().replace(/\s+/g,' ').toLowerCase();
+const tidy=s=>String(s||'').trim().replace(/\s+/g,' ');
+function hash(s){let h=2166136261;for(const c of s){h^=c.codePointAt(0);h=Math.imul(h,16777619)>>>0}let h2=5381;for(const c of s)h2=(Math.imul(h2,33)^c.codePointAt(0))>>>0;return h.toString(36)+h2.toString(36)}
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const stars=sc=>sc>=90?3:sc>=70?2:sc>=PASS?1:0;
+const starHTML=n=>'★'.repeat(n)+'<s>'+'★'.repeat(3-n)+'</s>';
+const avc=s=>AVC[parseInt(hash(s).slice(0,4),36)%AVC.length];
+const ini=n=>{const p=tidy(n).split(/[ .]+/).filter(Boolean);return ((p.length>1?p[p.length-1]:p[0])||'?').slice(0,2).toUpperCase()};
+const firstName=n=>{const p=tidy(n).split(/[ .]+/).filter(Boolean);return p[p.length-1]||n};
+const ago=t=>{if(!t)return '—';const d=(Date.now()-t)/1000;if(d<60)return 'дөнгөж сая';if(d<3600)return Math.floor(d/60)+' мин өмнө';if(d<86400)return Math.floor(d/3600)+' цаг өмнө';const x=new Date(t);return x.getFullYear()+'.'+String(x.getMonth()+1).padStart(2,'0')+'.'+String(x.getDate()).padStart(2,'0')};
+const mmss=s=>Math.floor(s/60)+':'+String(Math.round(s%60)).padStart(2,'0');
+const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3200)}
+
+/* ============ state & storage ============ */
+let db=null,createNext=false;
+const API=String(window.SHEET_API_URL||'').trim();
+async function api(action,body){
+  if(!body){const r=await fetch(API+'?action='+encodeURIComponent(action));return r.json()}
+  const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({action},body))});return r.json()}
+function kicked(){S.me=null;G=null;LS.set('ddg2-me',null);modal('<h2>Бүртгэл хасагдсан</h2><p>Багш таны бүртгэлийг хассан байна. Дахин зөв мэдээллээр нэвтэрнэ үү.</p><button class="btn" data-a="ok">Ойлголоо</button>');go('home')}
+const S={me:null,all:{},pins:{},pinsOk:null,live:false,teacher:false,slide:0,
+  tf:{school:'',cls:''},sel:new Set(),seenMe:false};
+function loadLocal(){S.all=LS.get('ddg2-all',{});S.pins=LS.get('ddg2-pins',{})}
+function saveLocal(){LS.set('ddg2-all',S.all);LS.set('ddg2-pins',S.pins)}
+loadLocal();
+const sess=LS.get('ddg2-me',null);
+if(sess&&S.all[sess])S.me=JSON.parse(JSON.stringify(S.all[sess]));
+try{S.tpass=sessionStorage.getItem('ddg2-tp')||'';S.teacher=!!S.tpass}catch(e){}
+
+const pts=p=>['s1','s2','s3'].reduce((a,k)=>a+(p[k]?.sc||0),0);
+const passed=(p,n)=>(p['s'+n]?.sc||0)>=PASS;
+function progressOf(p){ // 0..4 : lesson(1) + 3 stages
+  let v=p.lesson?.done?1:Math.min(1,(p.lesson?.seen||0)/8);
+  for(let n=1;n<=3;n++){if(passed(p,n))v+=1;else{if(p.cur&&p.cur.st===n)v+=Math.min(.95,p.cur.q/p.cur.of);break}}
+  return v/4;
+}
+function badgesOf(p){const b=new Set();if(p.lesson?.done)b.add('lesson');for(let n=1;n<=3;n++)if(passed(p,n))b.add('s'+n);
+  if(['s1','s2','s3'].some(k=>p[k]?.sc===100))b.add('perfect');if((p.s3?.cpm||0)>=40)b.add('fast');
+  if(['s1','s2','s3'].every(k=>stars(p[k]?.sc||0)===3))b.add('champ');return b}
+
+let inflight=false,dirty=false;
+async function sync(){
+  if(!S.me)return;
+  S.me.updated=Date.now();
+  S.all[S.me.sid]=JSON.parse(JSON.stringify(S.me));saveLocal();
+  if(!db){refreshAll();return}
+  if(inflight){dirty=true;return}
+  inflight=true;
+  try{const r=await api('save',{student:JSON.parse(JSON.stringify(S.me)),create:createNext});
+    if(r.status==='ok')createNext=false;else if(r.status==='gone'||r.status==='bad'){inflight=false;dirty=false;kicked();return}else toast('Хадгалж чадсангүй.')}catch(e){toast('Хадгалж чадсангүй. Сүлжээгээ шалгана уу.')}
+  inflight=false;if(dirty){dirty=false;sync()}
+}
+const withTimeout=(p,ms)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error('timeout')),ms))]);
+
+/* ============ keyboard & hands renderers ============ */
+function kbHTML(o={}){
+  return '<div class="kb'+(o.dim?' dim':'')+'">'+ROWS.map((r,ri)=>'<div class="kr">'+r.map(k=>{
+    const [ch,f,w=1,cls='']=k;const isB=ri===3&&f;const fc=f?`--fc:var(--${f});`:'';
+    let c='k '+cls+(isB?' br':'');let lab=esc(ch);
+    if(isB&&o.hide)c+=' q';
+    if(isB&&o.slots){c+=' slot';lab=''}
+    if(o.tap&&f)c+=' tap';
+    return `<${o.tap&&f?'button type="button"':'div'} class="${c}" style="--w:${w};${w>1?'--ar:auto;':''}${fc}" ${f?`data-f="${f}" data-k="${esc(ch)}"`:''} ${isB&&o.slots?`data-slot="${esc(ch)}"`:''}>${lab}</${o.tap&&f?'button':'div'}>`}).join('')+'</div>').join('')+'</div>';
+}
+function handsHTML(id){
+  const F=[['P',30,72,26,80],['R',62,42,28,110],['M',96,30,28,122],['I',130,46,28,106]];
+  const hand=(s,tr)=>`<g transform="${tr}">${F.map(([n,x,y,w,h])=>`<rect class="fg" data-f="${s}${n}" style="--c:var(--${s}${n});fill:var(--${s}${n})" x="${x}" y="${y}" width="${w}" height="${h}" rx="${w/2}"/>`).join('')}
+   <rect class="fg" data-f="${s}T" style="--c:var(--${s}T);fill:var(--${s}T)" x="158" y="118" width="26" height="64" rx="13" transform="rotate(40 171 182)"/>
+   <rect class="palm" x="26" y="118" width="138" height="78" rx="34"/></g>`;
+  return `<div class="hands" ${id?`id="${id}"`:''}><svg viewBox="0 0 440 205" role="group" aria-label="Хоёр гарын хуруунууд">${hand('L','')}${hand('R','translate(440 0) scale(-1 1)')}</svg><div class="hl"><span>Зүүн гар</span><span>Баруун гар</span></div></div>`;
+}
+function light(root,ch){
+  root.querySelectorAll('.k.on').forEach(e=>e.classList.remove('on'));
+  root.querySelectorAll('.fg.lit').forEach(e=>e.classList.remove('lit'));
+  if(!ch)return;
+  root.querySelectorAll(`.k[data-k="${CSS.escape(ch)}"]`).forEach(e=>e.classList.add('on'));
+  const f=FING[ch];if(f)root.querySelectorAll(`.fg[data-f="${f}"]`).forEach(e=>e.classList.add('lit'));
+}
+
+/* ============ routing ============ */
+const VIEWS=['home','lesson','practice','progress','teacher'];
+function route(){
+  let v=location.hash.slice(1);if(!VIEWS.includes(v))v='home';
+  if(!S.me&&['lesson','practice','progress'].includes(v)){v='home';setTimeout(()=>toast('Эхлээд нэвтэрнэ үү'),50)}
+  $$('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
+  $$('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
+  S.view=v;
+  if(v==='home')renderHome();
+  if(v==='lesson')renderLesson();
+  if(v==='practice')renderPractice();
+  if(v==='progress')renderProgress();
+  if(v==='teacher')renderTeacher();
+  renderWho();window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+function go(v){if(location.hash==='#'+v)route();else location.hash=v}
+
+function renderWho(){
+  const w=$('#who');
+  if(!S.me){w.innerHTML='';return}
+  w.innerHTML=`<span class="av" style="background:${avc(S.me.sid)}">${esc(ini(S.me.name))}</span><span><b>${esc(firstName(S.me.name))}</b><br><span class="mut sm">${esc(S.me.cls)} · ${pts(S.me)} оноо</span></span><button class="btn ghost sm" id="logout">Гарах</button>`;
+  $('#logout').onclick=()=>{S.me=null;LS.set('ddg2-me',null);go('home')};
+}
+
+/* ============ home & login ============ */
+function renderHome(){
+  const hk=$('#heroKb');if(!hk.dataset.r){hk.innerHTML=kbHTML({dim:true});hk.dataset.r=1;
+    let i=0;setInterval(()=>{if(S.view==='home')light(hk,BOTTOM[i++%10])},900)}
+  const sch=new Set(),cl=new Set();Object.values(S.all).forEach(p=>{sch.add(p.school);cl.add(p.cls)});
+  $('#dlSchool').innerHTML=[...sch].map(s=>`<option value="${esc(s)}">`).join('');
+  $('#dlClass').innerHTML=[...cl].map(s=>`<option value="${esc(s)}">`).join('');
+  if(S.me){$('#loginBtn').textContent='Үргэлжлүүлэх: '+firstName(S.me.name)}else $('#loginBtn').textContent='Хичээлдээ орох';
+}
+$('#loginForm').addEventListener('submit',async e=>{
+  e.preventDefault();const err=$('#loginErr');err.textContent='';
+  const school=tidy($('#fSchool').value),cls=tidy($('#fClass').value),name=tidy($('#fName').value),pin=$('#fPin').value.trim();
+  if(!school||!cls||!name){err.textContent='Бүх талбарыг бөглөнө үү';return}
+  if(!/^\d{4}$/.test(pin)){err.textContent='Нууц тоо 4 оронтой тоо байна';return}
+  const sid='s'+hash(norm(school)+'|'+norm(cls)+'|'+norm(name));const ph=hash(sid+':'+pin);
+  const btn=$('#loginBtn');btn.disabled=true;btn.textContent='Шалгаж байна…';
+  let ex=null,fresh=true;
+  try{
+    if(db){const r=await withTimeout(api('login',{sid,ph}),20000);if(r.status==='ok')ex=r.student;else if(r.status==='bad')ex={ph:null};else if(r.status==='none')ex=null;else throw new Error('api')}
+    else ex=S.all[sid]||null;
+  }catch(x){fresh=false;ex=S.all[sid]||null}
+  btn.disabled=false;
+  if(!fresh&&!ex){err.textContent='Сервертэй холбогдож чадсангүй. Дахин оролдоно уу.';renderHome();return}
+  if(ex){
+    if(ex.ph!==ph){err.textContent='Нууц тоо буруу байна. Мартсан бол багшаасаа асуугаарай.';renderHome();return}
+    S.me=JSON.parse(JSON.stringify(ex));
+    toast('Тавтай морил, '+firstName(name)+'!');
+  }else{
+    S.me={sid,school,cls,name,ph,pin,created:Date.now(),updated:Date.now(),lesson:{seen:0,done:false},cur:null,s1:null,s2:null,s3:null};
+    S.pins[sid]={pin,name,school,cls,at:Date.now()};saveLocal();createNext=true;
+    toast('Бүртгэл үүслээ! Нууц тоо: '+pin+' — санаж аваарай.');
+  }
+  S.seenMe=false;LS.set('ddg2-me',sid);$('#fPin').value='';
+  await sync();go('lesson');
+});
+
+/* ============ lesson ============ */
+const SLIDES=[
+ {t:'Ажиглаад хариулаарай',h:`<span class="tag">Сэдэлжүүлэх асуулт</span><h2>Гарын хамгийн доод эгнээнд ямар үсгүүд нуугдаж байна?</h2><p>Доод эгнээний асуултын тэмдэгтэй товчлуурууд дээр дарж үсгийг нээгээрэй. Аль хурууны өнгөтэй байгааг ажигла.</p><p class="mut sm" id="revealN">0 / 10 үсэг нээгдсэн</p>`,v:()=>`<div id="hideKb">${kbHTML({hide:true,dim:true})}</div>`},
+ {t:'Доод эгнээний 10 үсэг',h:`<span class="tag">Шинэ мэдлэг</span><h2>я ч ё с м и т ь в ю</h2><p>Доод эгнээ нь суурь эгнээний доор байрлах 10 үсэгтэй. Өнгө бүр нэг хуруу. Үсэг дээр дарвал аль хуруугаар дарахыг гар дээр гэрэлтүүлж харуулна.</p><p class="mut" id="tileInfo">Үсэг сонгоно уу</p>`,v:()=>`<div class="tiles" id="tiles">${BOTTOM.map(c=>`<button class="tile" style="--fc:var(--${FING[c]})" data-c="${c}">${c}</button>`).join('')}</div><div style="margin-top:14px" id="tileHands">${handsHTML()}</div>`},
+ {t:'Суурь байрлалаас доош',h:`<span class="tag">Дүрэм</span><h2>Хуруу суурь эгнээнээсээ доош бууж, буцаад ирнэ</h2><p>Хуруунууд <b>й ы б ө</b> ба <b>р о л д</b> дээр тавигдана. <b>ө</b> ба <b>р</b> товчлуур дээрх товгор зураас нь хоёр долоовор хурууны байрыг заана.</p><p>Доод эгнээний үсгийг дарахдаа хуруугаа бага зэрэг доош, баруун тийш хөдөлгөөд дармагц суурь байрлалдаа буцаана.</p><button class="btn y sm" id="playMove">Хөдөлгөөнийг үзэх</button>`,v:()=>`<div id="moveKb">${kbHTML({dim:false})}</div><p class="mut sm" id="moveTxt" style="text-align:center;margin-top:12px">Товчийг дарж хөдөлгөөнийг үзээрэй</p>`},
+ {t:'Хуруу бүрийн үүрэг',h:`<span class="tag">Нэгтгэл</span><h2>8 хуруу, 10 үсэг</h2><p>Долоовор хурууд тус бүр 2 үсэг хариуцдаг тул хамгийн их ажилладаг. Чигчий хуруунууд хамгийн захын <b>я</b> ба <b>ю</b>-г дарна.</p>`,v:()=>`<div class="fl">${['LP','LR','LM','LI','RI','RM','RR','RP'].map(f=>`<div class="flr" style="--fc:var(--${f})"><i></i><span>${FN[f]} хуруу</span><b>${BOTTOM.filter(c=>FING[c]===f).join(' ')}</b></div>`).join('')}</div>`},
+ {t:'3D лаборатори',h:`<span class="tag">3D загвар</span><h2>Гарыг эргүүлж, ойроос судал</h2><p>Хулгана эсвэл хуруугаараа чирж гарыг 3 хэмжээст орчинд эргүүлнэ. Компьютерийнхоо гар дээрх доод эгнээний товчийг дарахад (эсвэл доорх үсгээс сонгоход) тухайн товч дээш өргөгдөж, хуруу нь гэрэлтэнэ.</p><div class="row" id="labPick">${BOTTOM.map(c=>`<button class="opt" data-c="${c}">${c}</button>`).join('')}</div><button class="btn ghost sm" id="labReset" style="margin-top:10px">Байрлалыг сэргээх</button>`,v:()=>`<div class="vrwrap" id="lab3d">${eye3d()}</div>`},
+ {t:'VR горим',h:`<span class="tag">Виртуал бодит байдал</span><h2>VR шилээр гарын дотор орж үз</h2><p>VR горим нь зүүн, баруун нүдэнд тус бүр зураг үзүүлж гүн мэдрэмж төрүүлнэ. Утсаа хэвтээ байрлалд эргүүлж, картон VR шилэнд хийгээд үзээрэй.</p><p>Зураг автоматаар доод эгнээний үсгүүдийг ээлжлэн тодруулна. Хуруугаа хамт хөдөлгөөд дагаж давтаарай.</p><div class="row"><button class="btn y" id="vrBtn">VR горим асаах</button><button class="btn ghost sm" id="vrFull">Бүтэн дэлгэц</button></div>`,v:()=>`<div class="vrwrap vr" id="vr3d">${eye3d()}${eye3d()}</div>`},
+ {t:'Зөв суух 5 дүрэм',h:`<span class="tag">Эрүүл мэнд</span><h2>Хурдан бичихийн нууц бол зөв дадал</h2><p>Эдгээр дүрмийг дагавал гар ядрахгүй, алдаа цөөрнө.</p>`,v:()=>`<ol class="rules"><li>Нуруугаа тэгш, хөлөө шалан дээр тавьж суу.</li><li>Бугуйгаа ширээн дээр наалгүй, бага зэрэг өргө.</li><li>Гар руу биш, дэлгэц рүү хар.</li><li>Үсэг дарсны дараа хуруугаа суурь эгнээндээ буцаа.</li><li>Зайг эрхий хуруугаар дар.</li></ol>`},
+ {t:'Шалгах асуулт',h:`<span class="tag">Өөрийгөө шалгах</span><h2>3 асуултад хариулаад дасгал руу ор</h2><p>Хариулт бүрийн дараа зөв эсэхийг харуулна.</p><button class="btn" id="toPractice" style="margin-top:8px">Дасгал эхлэх</button>`,v:()=>`<div class="qz">${QZ.map((q,i)=>`<div class="card" style="padding:16px"><b>${i+1}. ${q.q}</b><div class="opts" style="margin-top:10px" data-q="${i}">${q.o.map((o,j)=>`<button class="opt" data-j="${j}">${o}</button>`).join('')}</div></div>`).join('')}</div>`}
+];
+const QZ=[
+ {q:'«м» үсгийг аль хуруугаар дарах вэ?',o:['Зүүн долоовор','Баруун долоовор','Зүүн дунд'],a:0},
+ {q:'Баруун чигчий хуруугаар доод эгнээнд ямар үсэг дарах вэ?',o:['я','в','ю'],a:2},
+ {q:'Аль хуруу доод эгнээнд 2 үсэг хариуцдаг вэ?',o:['Дунд хуруунууд','Долоовор хуруунууд','Чигчий хуруунууд'],a:1}
+];
+function eye3d(){return `<div class="eye"><div class="scene"><div class="s3">${kbHTML({dim:true})}${handsHTML()}</div></div></div>`}
+let deckBuilt=false,vrTimer=null,moveTimer=null;
+function renderLesson(){
+  const d=$('#deck');
+  if(!deckBuilt){
+    d.innerHTML=SLIDES.map((s,i)=>`<article class="slide" data-i="${i}" aria-label="${i+1}. ${esc(s.t)}"><div>${s.h}</div><div>${s.v()}</div></article>`).join('');
+    $('#dots').innerHTML=SLIDES.map((s,i)=>`<button data-i="${i}" title="${esc(s.t)}">${i+1}</button>`).join('');
+    wireLesson();deckBuilt=true;
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6)setSlide(+e.target.dataset.i,false)}),{root:d,threshold:[.6]});
+    $$('.slide').forEach(s=>io.observe(s));
+  }
+  dotsUpd();
+}
+function setSlide(i,scroll=true){
+  i=Math.max(0,Math.min(SLIDES.length-1,i));S.slide=i;
+  if(scroll)$$('.slide')[i].scrollIntoView({behavior:'smooth',block:'nearest',inline:'start'});
+  if(S.me){const L=S.me.lesson||(S.me.lesson={seen:0,done:false});
+    if(i+1>L.seen){L.seen=i+1;if(L.seen>=SLIDES.length&&!L.done){L.done=true;toast('Хичээлийг бүрэн үзлээ! «Хичээл үзсэн» тэмдэг авлаа.')}sync()}}
+  dotsUpd();
+}
+function dotsUpd(){const seen=S.me?.lesson?.seen||0;$$('#dots button').forEach((b,j)=>{b.classList.toggle('on',j===S.slide);b.classList.toggle('seen',j<seen)});
+  $('#prevS').disabled=S.slide===0;$('#nextS').textContent=S.slide===SLIDES.length-1?'Дасгал руу':'Дараах'}
+function wireLesson(){
+  $('#dots').onclick=e=>{const b=e.target.closest('button');if(b)setSlide(+b.dataset.i)};
+  $('#prevS').onclick=()=>setSlide(S.slide-1);
+  $('#nextS').onclick=()=>S.slide===SLIDES.length-1?go('practice'):setSlide(S.slide+1);
+  $('#deck').addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();setSlide(S.slide+1)}if(e.key==='ArrowLeft'){e.preventDefault();setSlide(S.slide-1)}});
+  // 1 reveal
+  let rev=0;$('#hideKb').onclick=e=>{const k=e.target.closest('.k.q');if(!k)return;k.classList.remove('q');k.classList.add('on');setTimeout(()=>k.classList.remove('on'),600);rev++;$('#revealN').textContent=rev+' / 10 үсэг нээгдсэн'+(rev===10?' — Гайхалтай!':'')};
+  // 2 tiles
+  $('#tiles').onclick=e=>{const t=e.target.closest('.tile');if(!t)return;$$('#tiles .tile').forEach(x=>x.classList.toggle('on',x===t));const c=t.dataset.c;light($('#tileHands'),c);$('#tileInfo').innerHTML=`<b style="font-size:22px">${c}</b> — ${FN[FING[c]]} хуруугаар дарна. Суурь байрлал: <b>${HOME[FING[c]]}</b>`};
+  // 3 movement
+  $('#playMove').onclick=()=>{clearInterval(moveTimer);let i=0;const mk=$('#moveKb');const seq=BOTTOM.flatMap(c=>[HOME[FING[c]],c,HOME[FING[c]]]);
+    moveTimer=setInterval(()=>{if(i>=seq.length){clearInterval(moveTimer);light(mk,null);$('#moveTxt').textContent='Дууслаа. Одоо өөрөө давтаад үзээрэй!';return}const c=seq[i];light(mk,c);$('#moveTxt').innerHTML=`${FN[FING[c]]}: <b>${c}</b> ${i%3===0?'(суурь)':i%3===1?'(доош)':'(буцах)'}`;i++},520)};
+  // 5 lab
+  const lab=$('#lab3d');rot(lab);
+  $('#labPick').onclick=e=>{const b=e.target.closest('[data-c]');if(b)light(lab,b.dataset.c)};
+  $('#labReset').onclick=()=>{lab.querySelectorAll('.s3').forEach(s=>{s.style.removeProperty('--rx');s.style.removeProperty('--rz')})};
+  // 6 VR
+  const vr=$('#vr3d');rot(vr,true);
+  $('#vrBtn').onclick=()=>{if(vrTimer){clearInterval(vrTimer);vrTimer=null;light(vr,null);$('#vrBtn').textContent='VR горим асаах';return}
+    let i=0;vrTimer=setInterval(()=>light(vr,BOTTOM[i++%10]),900);$('#vrBtn').textContent='VR горим зогсоох'};
+  $('#vrFull').onclick=async()=>{try{await vr.requestFullscreen();try{await screen.orientation.lock('landscape')}catch(x){}}catch(x){toast('Бүтэн дэлгэц энд нээгдэхгүй байна')}};
+  // 8 quiz
+  $$('.qz .opts').forEach(o=>o.onclick=e=>{const b=e.target.closest('.opt');if(!b||o.dataset.done)return;const q=QZ[+o.dataset.q];o.dataset.done=1;
+    const ok=+b.dataset.j===q.a;b.classList.add(ok?'good':'bad');if(!ok)o.children[q.a].classList.add('good');toast(ok?'Зөв!':'Буруу. Зөв хариултыг ногооноор харууллаа.')});
+  $('#toPractice').onclick=()=>go('practice');
+}
+function rot(wrap,stereo){
+  const scs=[...wrap.querySelectorAll('.s3')];let rx=40,rz=0,drag=null;
+  const set=()=>scs.forEach((s,i)=>{s.style.setProperty('--rx',rx+'deg');s.style.setProperty('--rz',(rz+(stereo?(i?-3:3):0))+'deg')});
+  set();
+  wrap.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,rx,rz};wrap.setPointerCapture(e.pointerId)});
+  wrap.addEventListener('pointermove',e=>{if(!drag)return;rz=drag.rz+(e.clientX-drag.x)*.3;rx=Math.max(0,Math.min(70,drag.rx-(e.clientY-drag.y)*.3));set()});
+  wrap.addEventListener('pointerup',()=>drag=null);wrap.addEventListener('pointercancel',()=>drag=null);
+  wrap._reset=()=>{rx=40;rz=0;set()};
+  if(wrap.id==='lab3d')$('#labReset').onclick=()=>wrap._reset();
+}
+
+/* ============ physical keyboard ============ */
+addEventListener('keydown',e=>{
+  if(e.target.matches('input,textarea,select'))return;
+  let ch=/^[а-яёөү]$/i.test(e.key)?e.key.toLowerCase():CODE[e.code];
+  if(!ch)return;
+  if(S.view==='lesson'&&(S.slide===4||S.slide===5)){light(S.slide===4?$('#lab3d'):$('#vr3d'),ch);return}
+  if(S.view==='practice'&&G&&G.n===3&&!G.over){e.preventDefault();typeKey(ch)}
+});
+
+/* ============ practice ============ */
+let G=null; // current game
+const STAGES=[
+ {n:1,t:'Хуруугаа ол',d:'Үсэг бүрийг аль хуруугаар дарахыг гар дээрээс сонго.'},
+ {n:2,t:'Эгнээгээ сэргээ',d:'Холилдсон үсгүүдийг доод эгнээнд зөв байранд нь тавь.'},
+ {n:3,t:'Хурдан шивэлт',d:'Доод эгнээний үсэг орсон 8 үгийг алдаагүй, хурдан шив.'}
+];
+function unlocked(n){return n===1||passed(S.me,n-1)}
+function renderMap(){
+  $('#ptsPill').textContent=pts(S.me)+' / 300 оноо';
+  $('#map').innerHTML=STAGES.map(s=>{const r=S.me['s'+s.n];const lk=!unlocked(s.n);const dn=passed(S.me,s.n);
+    return `<button class="node ${lk?'lock':''} ${dn?'done':''} ${G&&G.n===s.n?'cur':''}" data-n="${s.n}" ${lk?'aria-disabled="true"':''}>
+      <span class="mut sm">${s.n}-р шат ${lk?'· түгжээтэй':dn?'· давсан':''}</span><span class="big">${esc(s.t)}</span>
+      <span class="stars">${starHTML(stars(r?.sc||0))}</span><span class="sm">${r?`Шилдэг: <b>${r.sc}</b> оноо · ${r.n} оролдлого`:'Эхлээгүй'}</span></button>`}).join('');
+}
+$('#map').onclick=e=>{const b=e.target.closest('.node');if(!b)return;const n=+b.dataset.n;if(!unlocked(n)){toast((n-1)+'-р шатыг эхлээд давна уу');return}startStage(n)};
+function renderPractice(){renderMap();if(!G){const n=[1,2,3].find(n=>!passed(S.me,n))||3;introStage(unlocked(n)?n:1)}else drawStage()}
+function introStage(n){G=null;const s=STAGES[n-1];renderMap();
+  $('#stage').innerHTML=`<div style="text-align:center;max-width:560px;margin:auto"><span class="pill">${n}-р шат</span><h2 style="margin-top:12px">${esc(s.t)}</h2><p>${esc(s.d)}</p><p class="mut sm">${PASS}+ оноо авбал шат давна. 70+ бол 2 од, 90+ бол 3 од.</p><button class="btn y" id="goStage">Эхлэх</button></div>`;
+  $('#goStage').onclick=()=>startStage(n)}
+function setCur(q,of){S.me.cur={st:G.n,q,of,at:Date.now()};sync()}
+function startStage(n){
+  if(n===1)G={n,items:shuffle(BOTTOM),i:0,ok:0,t0:Date.now(),lock:false};
+  if(n===2)G={n,pool:shuffle(BOTTOM),filled:[],err:0,sel:null,t0:Date.now()};
+  if(n===3)G={n,words:shuffle(WORDS).slice(0,8),w:0,c:0,c3:0,ok:0,err:0,t0:0};
+  G.over=false;renderMap();drawStage();setCur(0,n===3?8:10);
+}
+function head(title,q,of){return `<div class="shead"><h3 style="margin:0">${title}</h3><span class="pill">${q} / ${of}</span></div><div class="bar" style="margin-bottom:16px"><i style="width:${q/of*100}%"></i></div>`}
+function drawStage(){
+  const st=$('#stage');
+  if(G.n===1){const c=G.items[G.i];
+    st.innerHTML=head('1-р шат · Хуруугаа ол',G.i,10)+`<p style="text-align:center">Энэ үсгийг аль хуруугаар дарах вэ? Гар дээрх хурууг сонго.</p><div class="bigk">${c}</div><div id="g1h" style="max-width:560px;margin:auto">${handsHTML()}</div><div class="stats" style="margin-top:10px"><div class="stat"><b>${G.ok}</b>зөв</div><div class="stat"><b>${G.i-G.ok}</b>алдаа</div></div>`;
+    $('#g1h').onclick=e=>{const f=e.target.closest('.fg');if(!f||G.lock)return;G.lock=true;const want=FING[c];const ok=f.dataset.f===want;
+      f.classList.add(ok?'good':'badf');if(!ok)$('#g1h').querySelectorAll(`.fg[data-f="${want}"]`).forEach(x=>x.classList.add('good'));
+      if(ok)G.ok++;toast(ok?'Зөв! '+FN[want]:'Буруу. Зөв нь: '+FN[want]);
+      setTimeout(()=>{G.i++;G.lock=false;if(G.i>=10)finish(G.ok*10);else{setCur(G.i,10);drawStage()}},ok?600:1300)};
+  }
+  if(G.n===2){
+    st.innerHTML=head('2-р шат · Эгнээгээ сэргээ',G.filled.length,10)+`<p style="text-align:center">Доорх үсгээс нэгийг сонгоод, гар дээрх хоосон нүдэнд дар.</p><div id="g2k" style="max-width:820px;margin:auto">${kbHTML({slots:true,dim:true})}</div><div class="pool" id="g2p">${G.pool.map(c=>G.filled.includes(c)?'':`<button class="tile ${G.sel===c?'sel':''}" style="--fc:#7c6f8f" data-c="${c}">${c}</button>`).join('')}</div><div class="stats"><div class="stat"><b>${G.err}</b>алдаа</div></div>`;
+    G.filled.forEach(c=>{const s=$(`#g2k [data-slot="${CSS.escape(c)}"]`);s.classList.add('ok');s.textContent=c});
+    $('#g2p').onclick=e=>{const t=e.target.closest('.tile');if(!t)return;G.sel=t.dataset.c;drawStage()};
+    $('#g2k').onclick=e=>{const s=e.target.closest('[data-slot]');if(!s||s.classList.contains('ok'))return;if(!G.sel){toast('Эхлээд доороос үсэг сонго');return}
+      if(s.dataset.slot===G.sel){G.filled.push(G.sel);G.sel=null;setCur(G.filled.length,10);if(G.filled.length===10){drawStage();setTimeout(()=>finish(Math.max(0,100-G.err*10)),500);return}drawStage()}
+      else{G.err++;s.classList.add('miss');setTimeout(()=>s.classList.remove('miss'),400);toast('Энэ байр биш. Хурууны өнгийг ажигла!');$$('#stage .stat b')[0].textContent=G.err}};
+  }
+  if(G.n===3){
+    const w=G.words[G.w];const el=G.t0?(Date.now()-G.t0)/60000:0;const cpm=el>0?Math.round(G.c/el):0;
+    st.innerHTML=head('3-р шат · Хурдан шивэлт',G.w,8)+`<p style="text-align:center">Компьютерийн гараар (эсвэл доорх дэлгэцийн гараар) үгийг үсэг үсгээр шив. Хурууны өнгийг дага.</p>
+     <div class="word" id="g3w">${[...w].map((c,i)=>`<span class="${i<G.c3?'done':i===G.c3?'cur':''}">${c}</span>`).join('')}</div>
+     <div class="stats" style="margin-bottom:14px"><div class="stat"><b id="g3ok">${G.ok}</b>зөв</div><div class="stat"><b id="g3err">${G.err}</b>алдаа</div><div class="stat"><b id="g3cpm">${cpm}</b>тэмдэгт/мин</div></div>
+     <div id="g3k" style="max-width:720px;margin:auto">${kbHTML({tap:true,dim:true})}</div><div style="max-width:420px;margin:10px auto 0" id="g3h">${handsHTML()}</div>`;
+    G.c3=G.c3||0;hint3();
+    $('#g3k').onclick=e=>{const k=e.target.closest('[data-k]');if(k&&k.dataset.k!=='Зай')typeKey(k.dataset.k)};
+  }
+}
+function hint3(){const w=G.words[G.w];const c=w[G.c3];const r=$('#stage');light(r,c);
+  $$('#g3w span').forEach((s,i)=>s.className=i<G.c3?'done':i===G.c3?'cur':'')}
+function typeKey(ch){
+  if(!G||G.n!==3||G.over)return;if(!G.t0)G.t0=Date.now();
+  const w=G.words[G.w];const want=w[G.c3];
+  if(ch===want){G.ok++;G.c++;G.c3++;
+    if(G.c3>=w.length){G.w++;G.c3=0;if(G.w>=8){G.over=true;const min=(Date.now()-G.t0)/60000;const cpm=Math.round(G.c/min);const acc=G.ok/(G.ok+G.err);G.cpm=cpm;finish(Math.round(acc*80+Math.min(1,cpm/40)*20));return}
+      setCur(G.w,8);drawStage();return}
+    hint3();
+  }else{G.err++;const k=$(`#g3k .k[data-k="${CSS.escape(ch)}"]`);if(k){k.classList.add('miss');setTimeout(()=>k.classList.remove('miss'),350)}}
+  $('#g3ok').textContent=G.ok;$('#g3err').textContent=G.err;const el=(Date.now()-G.t0)/60000;$('#g3cpm').textContent=el>0.02?Math.round(G.c/el):0;
+}
+function finish(sc){
+  const n=G.n,t=Math.round((Date.now()-(G.t0||Date.now()))/1000);const before=badgesOf(S.me);const wasPassed=passed(S.me,n);
+  const r=S.me['s'+n]||{sc:0,n:0};
+  const rec={sc:Math.max(r.sc||0,sc),last:sc,n:(r.n||0)+1,t:sc>=(r.sc||0)?t:(r.t||t),at:Date.now(),first:r.first||(sc>=PASS?Date.now():null)};
+  if(n===3)rec.cpm=Math.max(r.cpm||0,G.cpm||0);
+  S.me['s'+n]=rec;S.me.cur=null;sync();
+  const got=[...badgesOf(S.me)].filter(b=>!before.has(b)).map(id=>BADGES.find(b=>b.id===id).t);
+  const st=stars(sc),ok=sc>=PASS;G=null;renderMap();renderWho();
+  if(ok)burst();
+  modal(`<div class="stars">${starHTML(st)}</div><h2>${ok?(wasPassed?'Сайн байна!':'Баяр хүргэе!'):'Дахиад оролдоорой'}</h2>
+   <p>${ok?`${n}-р шатыг <b>амжилттай гүйцэтгэлээ</b>.`:`${PASS} оноо авбал шат давна.`} Оноо: <b>${sc}</b> · Хугацаа: ${mmss(t)}</p>
+   ${got.length?`<p class="note">Шинэ тэмдэг: <b>${got.map(esc).join(', ')}</b></p>`:''}
+   <div class="row" style="justify-content:center;margin-top:12px">${ok&&n<3?`<button class="btn y" data-a="next">${n+1}-р шат руу</button>`:''}${ok&&n===3?`<button class="btn y" data-a="prog">Ахицаа харах</button>`:''}<button class="btn ghost" data-a="again">Дахин тоглох</button></div>`,
+   a=>{if(a==='next')startStage(n+1);if(a==='again')startStage(n);if(a==='prog')go('progress')});
+  introStage(ok&&n<3?n+1:n);
+}
+
+/* ============ race & flow (shared) ============ */
+function raceHTML(list,meSid){
+  if(!list.length)return '<p class="mut">Одоогоор сурагч алга.</p>';
+  return list.map((p,i)=>{const pr=progressOf(p);const live=Date.now()-(p.updated||0)<120000;
+    return `<div class="lane ${p.sid===meSid?'me':''}"><span class="pos">${i<3&&pts(p)>0?`<span class="medal ${i?'m'+(i+1):''}">${i+1}</span>`:i+1}</span><span class="nm" title="${esc(p.name)}">${esc(p.name)}</span>
+    <div class="track">${[1,2,3].map(n=>`<span class="cp" data-n="${n}" style="left:${n*25}%"></span>`).join('')}<span class="rider ${live?'live':''}" style="--p:${pr.toFixed(3)}"><span class="av" style="background:${avc(p.sid)}">${esc(ini(p.name))}</span></span></div>
+    <span class="pt">${pts(p)}</span></div>`}).join('');
+}
+const rank=list=>[...list].sort((a,b)=>pts(b)-pts(a)||progressOf(b)-progressOf(a)||(a.updated||0)-(b.updated||0));
+function scCell(p,n){const r=p['s'+n];if(r)return `<span class="sc ${r.sc>=PASS?'pass':''}"><b>${r.sc}</b>${'★'.repeat(stars(r.sc))||'—'} · ${r.n}×</span>`;
+  if(p.cur&&p.cur.st===n)return `<span class="sc go"><b>${p.cur.q}/${p.cur.of}</b>явцад</span>`;return '<span class="mut">—</span>'}
+
+/* ============ progress view ============ */
+function renderProgress(){
+  const me=S.me;const mates=rank(Object.values(S.all).filter(p=>norm(p.school)===norm(me.school)&&norm(p.cls)===norm(me.cls)));
+  const pos=mates.findIndex(p=>p.sid===me.sid)+1;const b=badgesOf(me);
+  $('#pgTitle').textContent=firstName(me.name)+', таны ахиц';
+  $('#myKpis').innerHTML=`<div class="kpi o"><span>Нийт оноо</span><b>${pts(me)}</b><span class="sm">300-аас</span></div>
+   <div class="kpi"><span>Ангид эзлэх байр</span><b>${pos||'—'}</b><span class="sm mut">${mates.length} сурагчаас</span></div>
+   <div class="kpi"><span>Давсан шат</span><b>${[1,2,3].filter(n=>passed(me,n)).length} / 3</b></div>
+   <div class="kpi"><span>Тэмдэг</span><b>${b.size} / ${BADGES.length}</b></div>`;
+  $('#myFlow').innerHTML=[{k:'lesson',t:'Хичээл'},...STAGES.map(s=>({k:'s'+s.n,t:s.n+'. '+s.t}))].map(r=>{
+    let v=0,lab='';if(r.k==='lesson'){v=Math.round((me.lesson?.seen||0)/SLIDES.length*100);lab=v+'%'}else{v=me[r.k]?.sc||0;lab=v?v+' оноо':''}
+    return `<div class="flowr"><span>${esc(r.t)}</span><div class="bar"><i style="width:${v}%;background:${v>=PASS||r.k==='lesson'?'var(--ok)':'var(--band)'}">${lab}</i></div><span class="stars" style="font-size:14px">${r.k==='lesson'?'':starHTML(stars(v))}</span></div>`}).join('');
+  $('#myBadges').innerHTML=BADGES.map(x=>`<div class="bdg ${b.has(x.id)?'got':''}"><i>${x.ic}</i>${esc(x.t)}</div>`).join('');
+  $('#myRaceT').textContent=me.cls+' ангийн уралдаан';
+  $('#myRace').innerHTML=raceHTML(mates,me.sid);
+}
+
+/* ============ teacher ============ */
+$('#tForm').addEventListener('submit',async e=>{e.preventDefault();const pw=$('#tPass').value;let ok=false;$('#tErr').textContent='Шалгаж байна…';
+  if(db){try{ok=(await withTimeout(api('auth',{pass:pw}),20000)).status==='ok'}catch(x){$('#tErr').textContent='Сервертэй холбогдож чадсангүй';return}}else ok=hash('t:'+pw)===TPH;
+  if(ok){S.teacher=true;S.tpass=pw;try{sessionStorage.setItem('ddg2-tp',pw)}catch(x){};$('#tPass').value='';$('#tErr').textContent='';renderTeacher();poll()}else $('#tErr').textContent='Нууц үг буруу байна'});
+$('#tOut').onclick=()=>{S.teacher=false;S.tpass='';try{sessionStorage.removeItem('ddg2-tp')}catch(x){};renderTeacher()};
+$('#tSchool').onchange=e=>{S.tf.school=e.target.value;S.tf.cls='';S.sel.clear();renderTeacher()};
+$('#tClass').onchange=e=>{S.tf.cls=e.target.value;S.sel.clear();renderTeacher()};
+$('#tFind').oninput=()=>renderTeacherBody();
+function tList(){return Object.values(S.all).filter(p=>(!S.tf.school||norm(p.school)===S.tf.school)&&(!S.tf.cls||norm(p.cls)===S.tf.cls))}
+function renderTeacher(){
+  $('#tGate').hidden=S.teacher;$('#tDash').hidden=!S.teacher;if(!S.teacher)return;
+  const all=Object.values(S.all);
+  const schools=[...new Map(all.map(p=>[norm(p.school),p.school])).entries()].sort((a,b)=>a[1].localeCompare(b[1],'mn'));
+  if(S.tf.school&&!schools.some(s=>s[0]===S.tf.school))S.tf.school='';
+  $('#tSchool').innerHTML=`<option value="">Бүх сургууль</option>`+schools.map(([k,v])=>`<option value="${esc(k)}" ${k===S.tf.school?'selected':''}>${esc(v)}</option>`).join('');
+  const cls=[...new Map(all.filter(p=>!S.tf.school||norm(p.school)===S.tf.school).map(p=>[norm(p.cls),p.cls])).entries()].sort((a,b)=>a[1].localeCompare(b[1],'mn'));
+  if(S.tf.cls&&!cls.some(s=>s[0]===S.tf.cls))S.tf.cls='';
+  $('#tClass').innerHTML=`<option value="">Бүх анги</option>`+cls.map(([k,v])=>`<option value="${esc(k)}" ${k===S.tf.cls?'selected':''}>${esc(v)}</option>`).join('');
+  renderTeacherBody();
+}
+function renderTeacherBody(){
+  if(!S.teacher)return;
+  const L=rank(tList());const n=L.length;
+  const title=(S.tf.school?$('#tSchool').selectedOptions[0]?.text+' · ':'')+(S.tf.cls?$('#tClass').selectedOptions[0]?.text+' анги':'Бүх анги');
+  $('#tTitle').textContent=title;$('#bTitle').textContent=title+' · Уралдаан';
+  const live=L.filter(p=>Date.now()-(p.updated||0)<120000).length;
+  const done3=L.filter(p=>passed(p,3)).length;
+  const avg=n?Math.round(L.reduce((a,p)=>a+pts(p),0)/n):0;
+  $('#tKpis').innerHTML=`<div class="kpi o"><span>Сурагч</span><b>${n}</b><span class="sm">${live} нь одоо идэвхтэй</span></div>
+   <div class="kpi"><span>Дундаж оноо</span><b>${avg}</b><span class="sm mut">300-аас</span></div>
+   <div class="kpi"><span>3 шатыг бүгдийг давсан</span><b>${done3}</b><span class="sm mut">${n?Math.round(done3/n*100):0}%</span></div>
+   <div class="kpi"><span>Хичээл бүрэн үзсэн</span><b>${L.filter(p=>p.lesson?.done).length}</b></div>`;
+  $('#tRace').innerHTML=raceHTML(L.slice(0,40));
+  $('#bRace').innerHTML=raceHTML(L.slice(0,20));
+  // flow: how many reached each stage
+  const steps=[{t:'Нэвтэрсэн',v:n},{t:'Хичээл үзсэн',v:L.filter(p=>p.lesson?.done).length},
+    ...[1,2,3].map(k=>({t:k+'-р шат давсан',v:L.filter(p=>passed(p,k)).length,a:L.filter(p=>p['s'+k]).length?Math.round(L.filter(p=>p['s'+k]).reduce((a,p)=>a+p['s'+k].sc,0)/L.filter(p=>p['s'+k]).length):null,go:L.filter(p=>p.cur?.st===k&&Date.now()-(p.updated||0)<600000).length}))];
+  $('#tFlow').innerHTML=steps.map(s=>`<div class="flowr"><span>${esc(s.t)}${s.go?` <span class="pill" style="font-size:12px">${s.go} явцад</span>`:''}</span><div class="bar"><i style="width:${n?s.v/n*100:0}%;background:var(--tl)">${s.v}</i></div><span class="sm mut">${s.a!=null&&s.a!==undefined?'дунд '+s.a:''}</span></div>`).join('');
+  $('#pinNote').textContent=S.live?'Нууц тоог мартсан сурагчид эндээс хэлж өгнө үү. Бүх мэдээлэл таны Google Sheet-д бас хадгалагдаж байгаа.':'Анхаар: Google Sheet холбогдоогүй байна. config.js файлд Apps Script-ийн холбоосыг тавина уу. Одоогоор зөвхөн энэ компьютерийн мэдээлэл харагдаж байна.';
+  renderTeacherBody2(L);
+}
+function renderTeacherBody2(L){
+  const q=norm($('#tFind').value);const rows=L.filter(p=>!q||norm(p.name).includes(q));
+  $('#tBody').innerHTML=rows.length?rows.map(p=>{const pin=p.pin||S.pins[p.sid]?.pin;
+    return `<tr data-sid="${esc(p.sid)}"><td><input type="checkbox" class="selr" ${S.sel.has(p.sid)?'checked':''} aria-label="Сонгох"></td>
+    <td><div class="row" style="gap:8px;flex-wrap:nowrap"><span class="av" style="background:${avc(p.sid)}">${esc(ini(p.name))}</span><span><b>${esc(p.name)}</b><br><span class="mut sm">${esc(p.school)} · ${esc(p.cls)}</span></span></div></td>
+    <td>${pin?`<span class="pin">${esc(pin)}</span>`:'<span class="mut">—</span>'}</td>
+    <td>${p.lesson?.done?'<span class="sc pass"><b>✓</b>үзсэн</span>':`<span class="sc">${p.lesson?.seen||0}/${SLIDES.length}</span>`}</td>
+    <td>${scCell(p,1)}</td><td>${scCell(p,2)}</td><td>${scCell(p,3)}</td>
+    <td class="n"><b style="font-family:var(--fh)">${pts(p)}</b></td><td class="sm">${esc(ago(p.updated))}</td>
+    <td><button class="btn ghost sm del" type="button">Хасах</button></td></tr>`}).join(''):'<tr><td colspan="10" class="mut">Сурагч олдсонгүй.</td></tr>';
+  $('#delSel').disabled=!S.sel.size;$('#delSel').textContent=S.sel.size?`Сонгосон ${S.sel.size}-г хасах`:'Сонгосныг хасах';
+  $('#selAll').checked=rows.length>0&&rows.every(p=>S.sel.has(p.sid));
+}
+$('#tBody').addEventListener('change',e=>{if(!e.target.classList.contains('selr'))return;const sid=e.target.closest('tr').dataset.sid;e.target.checked?S.sel.add(sid):S.sel.delete(sid);$('#delSel').disabled=!S.sel.size;$('#delSel').textContent=S.sel.size?`Сонгосон ${S.sel.size}-г хасах`:'Сонгосныг хасах'});
+$('#selAll').onchange=e=>{const q=norm($('#tFind').value);rank(tList()).filter(p=>!q||norm(p.name).includes(q)).forEach(p=>e.target.checked?S.sel.add(p.sid):S.sel.delete(p.sid));renderTeacherBody()};
+$('#tBody').addEventListener('click',e=>{const b=e.target.closest('.del');if(!b)return;const sid=b.closest('tr').dataset.sid;askDelete([sid])});
+$('#delSel').onclick=()=>askDelete([...S.sel]);
+function askDelete(ids){
+  const names=ids.map(id=>S.all[id]?.name).filter(Boolean);
+  modal(`<h2>Сурагч хасах уу?</h2><p>${names.length===1?`<b>${esc(names[0])}</b>`:`<b>${names.length}</b> сурагч`}-ийн бүртгэл, оноо, нууц тоо бүрмөсөн устна. Буцаах боломжгүй.</p>
+   <div class="row" style="justify-content:center"><button class="btn red" data-a="yes">Тийм, хасах</button><button class="btn ghost" data-a="no">Болих</button></div>`,
+   async a=>{if(a!=='yes')return;
+     if(db){try{const r=await api('delete',{sids:ids,pass:S.tpass});if(r.status!=='ok'){toast('Устгаж чадсангүй');return}}catch(x){toast('Устгаж чадсангүй');return}}
+     for(const id of ids){delete S.all[id];delete S.pins[id];S.sel.delete(id)}
+     saveLocal();renderTeacher();toast(ids.length+' сурагч хасагдлаа')});
+}
+$('#boardBtn').onclick=async()=>{$('#board').classList.add('on');try{await $('#board').requestFullscreen()}catch(x){}};
+$('#boardClose').onclick=()=>{$('#board').classList.remove('on');if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})};
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)$('#board').classList.remove('on')});
+
+/* ============ modal & confetti ============ */
+function modal(html,cb){const ov=$('#ov');$('#ovc').innerHTML=html;ov.classList.add('on');
+  ov.onclick=e=>{const b=e.target.closest('[data-a]');if(b||e.target===ov){ov.classList.remove('on');cb&&b&&cb(b.dataset.a)}};
+  setTimeout(()=>$('#ovc [data-a]')?.focus(),50)}
+addEventListener('keydown',e=>{if(e.key==='Escape')$('#ov').classList.remove('on')});
+function burst(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const c=$('#fx'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+  const cols=['#ff5b2e','#ffd23f','#0b8f8f','#8b5cf6','#3b82f6','#ef4f6b'];
+  const P=Array.from({length:160},()=>({x:c.width/2,y:c.height*.45,vx:(Math.random()-.5)*16,vy:Math.random()*-16-4,r:Math.random()*7+4,c:cols[Math.random()*6|0],a:Math.random()*6}));
+  let f=0;(function step(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.45;p.vx*=.99;p.a+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore()});
+    if(++f<140)requestAnimationFrame(step);else x.clearRect(0,0,c.width,c.height)})();
+}
+
+/* ============ live refresh ============ */
+function refreshAll(){
+  if(S.view==='teacher')renderTeacherBody();
+  if(S.view==='progress'&&S.me)renderProgress();
+  if(S.view==='home')renderHome();
+  renderWho();
+}
+setInterval(()=>{if(S.view==='teacher'||S.view==='progress')refreshAll()},30000);
+
+route();
+
+let polling=false;
+async function poll(){
+  if(!db||polling)return;polling=true;
+  try{
+    const r=S.teacher&&S.view==='teacher'?await api('list',{pass:S.tpass}):await api('list');
+    if(r.status==='ok'){
+      const m={};(r.students||[]).forEach(v=>{if(v&&v.sid){if(!r.teacher&&S.all[v.sid]?.pin&&S.teacher)v.pin=S.all[v.sid].pin;m[v.sid]=v}});
+      S.all=m;saveLocal();
+      if(S.me){const mine=m[S.me.sid];
+        if(mine){S.seenMe=true;if((mine.updated||0)>(S.me.updated||0)&&!G&&!inflight)S.me=Object.assign(JSON.parse(JSON.stringify(mine)),{ph:S.me.ph,pin:S.me.pin})}
+        else if(S.seenMe&&!createNext&&!inflight)kicked()}
+      refreshAll();
+    }
+  }catch(e){}
+  polling=false;
+}
+(()=>{
+  if(!API){S.live=false;if(S.view==='teacher')renderTeacherBody();return}
+  db=true;S.live=true;
+  poll();
+  setInterval(()=>{if(document.hidden)return;if(S.view==='teacher'&&S.teacher)poll();},6000);
+  setInterval(()=>{if(document.hidden)return;if(S.view!=='teacher')poll();},20000);
+  addEventListener('hashchange',()=>setTimeout(poll,100));
+  if(S.me)sync();
+})();
+}
+</script>
+</body>
+</html>
